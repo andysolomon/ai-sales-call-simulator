@@ -1,3 +1,9 @@
+import { SignUp } from "@clerk/nextjs";
+
 export default function SignupPage() {
-  return <main className="p-6">Signup (scaffold)</main>;
+  return (
+    <main className="flex min-h-screen items-center justify-center bg-zinc-950">
+      <SignUp />
+    </main>
+  );
 }
