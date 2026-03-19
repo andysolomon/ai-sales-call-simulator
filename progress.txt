@@ -1,0 +1,29 @@
+[ ] Phase 1 - Foundation
+[ ] 1.1 Auth and workspace tables + RLS baseline
+[ ] 1.2 Protected route shell for workspace pages
+[ ] 1.3 CI workflow (lint/typecheck/test/build)
+
+[ ] Phase 2 - Scenario Authoring
+[ ] 2.1 Scenario schema + API CRUD stubs
+[ ] 2.2 Objection pack schema + validation
+[ ] 2.3 Scenario management UI shell
+
+[ ] Phase 3 - Simulation Engine
+[ ] 3.1 Session create endpoint
+[ ] 3.2 Session turns endpoint
+[ ] 3.3 Session transcript UI shell
+
+[ ] Phase 4 - Scoring + Reports
+[ ] 4.1 Session score endpoint
+[ ] 4.2 Score persistence model
+[ ] 4.3 Reports endpoint + UI shell
+
+[ ] Phase 5 - Billing + Entitlements
+[ ] 5.1 Checkout endpoint stub
+[ ] 5.2 Webhook endpoint stub
+[ ] 5.3 Entitlement checks in API layer
+
+[ ] Phase 6 - Beta Hardening
+[ ] 6.1 Env validation + fail-fast startup
+[ ] 6.2 Error handling + request guards
+[ ] 6.3 E2E smoke tests
