@@ -1,6 +1,6 @@
 import { generateText, Output } from "ai";
-import { gateway } from "@ai-sdk/gateway";
 import { z } from "zod";
+import { getScoringModel } from "@/lib/ai/models";
 
 const scoreSchema = z.object({
   objectionScore: z
@@ -41,8 +41,11 @@ export async function scoreSession(turns: Turn[]): Promise<ScoreResult> {
     .map((t) => `[${t.speaker.toUpperCase()}]: ${t.message}`)
     .join("\n\n");
 
+  const { model, providerOptions } = getScoringModel();
+
   const result = await generateText({
-    model: gateway("anthropic/claude-sonnet-4.6"),
+    model,
+    providerOptions,
     output: Output.object({ schema: scoreSchema }),
     prompt: `You are an expert B2B sales coach scoring a simulated sales call.
 

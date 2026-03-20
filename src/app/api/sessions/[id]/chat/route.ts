@@ -1,6 +1,6 @@
 import { streamText, convertToModelMessages } from "ai";
-import { gateway } from "@ai-sdk/gateway";
 import { requireAuth, AuthError } from "@/lib/auth";
+import { getChatModel } from "@/lib/ai/models";
 import { db } from "@/lib/db";
 import { sessions, scenarios, sessionTurns } from "@/lib/db/schema";
 import { eq, count } from "drizzle-orm";
@@ -84,8 +84,11 @@ export async function POST(
       }
     }
 
+    const { model, providerOptions } = getChatModel();
+
     const result = streamText({
-      model: gateway("anthropic/claude-sonnet-4.6"),
+      model,
+      providerOptions,
       system: systemPrompt,
       messages: await convertToModelMessages(messages),
       onFinish: async ({ text }) => {
